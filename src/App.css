@@ -8,13 +8,19 @@ header {
   background-color: var(--header-bg);
   color: var(--header-text);
 
+  img#logo {
+    height: 40px;
+  }
   .goLogin {
-    padding: 8px 16px;
-    border-radius: 4px;
-    background-color: var(--button);
+    padding: 12px 18px;
+    border-radius: 10px;
+    background-color: var(--button-destaque);
+    font-family: "Montserrat", sans-serif;
     color: white;
     border: none;
     cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
     transition: background-color 0.3s;
 
   
@@ -92,53 +98,80 @@ form button {
       }
 #center {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   gap: 25px;
   align-items: center;
-  min-height: 100vh;
-  background-color: rgb(3, 12, 92);
+  justify-content: center;
+  min-height: 86vh;
+  background-image: url(/src/assets/wp3750096.jpg);
+  background-color: rgba(5, 1, 31, 0.678);
+  background-position: 5% 10%;
+  background-blend-mode: darken;
   color: aliceblue;
   
 
   h2 {
-    color: aliceblue;
-   width: 50%;
+    color: rgb(224, 2, 2);
+   width: 100%;
+   font-family: "Jersey", sans-serif;
+   
+   text-align: center;
+   font-size: 58px;
   }
  p {
     color: aliceblue;
-    width: 65%;
+    width: 40%;
+    text-align: center;
+    font-weight: 600;
  }
 
-  img {
+ /* img {
     max-width: 55%;
     height: auto;
     border-radius: 8px;
     flex: 1;
     margin-right: 10px;
-  }
+  } */
 
   > #center-text {
-    flex: 0 0 40%;
+    flex: 0 0 70%;
     display: flex;
-    align-items: center;
     flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
     gap: 30px;
     height: 100%;
+    width: 100%;
+    
     
     @media (max-width: 1024px) {
       gap: 12px;
     }
   }
 
-  .licoes {
-   padding: 8px 16px;
-    border-radius: 4px;
+  .button-container {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+  }
+
+  .iniciar {
+   
+   padding: 18px 22px;
+    border-radius: 30px;
     background-color: var(--button-destaque);
     color: white;
     border: none;
     cursor: pointer;
     transition: background-color 0.3s;
     width: fit-content;
+    font-size: 15px;
+    font-weight: 600;
+     a {
+      color: inherit;
+      text-decoration: none;
+     }
 
     &:hover {
       background-color: var(--accent-hover);
@@ -147,6 +180,22 @@ form button {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
+  }
+
+  #zap {
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    &:hover {
+      background-color: #a81d1d;
+      color: blanchedalmond;
+    }
+    &:focus-visible {
+      outline: 2px solid #bd1313;
+      outline-offset: 2px;
+    }
+  }
+  .iniciar + .iniciar {
+    margin-left: 15px;
   }
 
   @media (max-width: 1024px) {
@@ -168,16 +217,65 @@ form button {
 
 #next-steps {
   display: flex;
-  gap: 25px;
+  flex-direction: column;
   text-align: left;
-  background-color: var(--accent-bg);
-  justify-content: space-around ;
-   height: auto;
-  & > div {
-    flex: 1 1 0;  
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
+   height: 600px;
+  .features-container {
+    display: flex;
+    justify-content: space-around;
+    margin-left: 50px;
+    margin-right: 50px;
+
+    #ritmo {
+      background:linear-gradient(145deg , #ffffff 80%, #e4505021);
+    }
+   
+    
+    & > div {
+      flex: 1;
+      padding: 22px;     
+       background:linear-gradient(145deg , #ffffff 80%, #5086e421);
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+ margin: 60px 36px;
+ box-shadow:  0 4px 8px 0 rgba(0, 0, 0, 0.192);
+
+  h2 {
+    font-size: 20px;
+    margin: 0 0 8px;
+    
+  }
+
+      @media (max-width: 1024px) {
+        padding: 24px 20px;
+         margin: 20px 20px;
+      }
+      &:hover {
+        transition: 0.2s;
+        box-shadow: 2px 26px 18px  rgba(0, 0, 0, 0.062);
+      }
+    }
+  }
+
+  .apresentacao {
+    flex: none;
+    width: 100%;
+    text-align: center;
+    padding: 70px 10px 14px 10px;
+    
+    h1 {
+      font-size: 42px;
+      font-family: 'inter';
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text-h);
+    }
+    
+    p {
+      font-size: 1.2rem;
+      color: var(--text);
+      max-width: 600px;
+      margin: 0 auto;
     }
   }
 
@@ -193,16 +291,7 @@ form button {
   }
 }
 
-#easy, #ritmo, #free {
-  background-color: white;
-  border: 1px solid var(--accent-border);
-  border-radius: 8px;
-  padding: 32px;
-  margin:80px 40px;
-  @media (max-width: 1024px) {
-    margin: 40px 40px;
-  }
-}
+
 
 
 
@@ -218,4 +307,79 @@ form button {
   display: none;
 }
  
+
+.quiz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(to bottom, #ffff 30%,  #ff778918);
+
+  h3 {
+    font-size: 42px;
+    font-family: 'inter';
+    color: var(--text-h);
+  }
+
+  p {
+    font-size: 18px;
+    color: var(--text);
+    max-width: 400px;
+    text-align: center;
+  }
+
+  button.iniciar {
+    padding: 12px 24px;
+    border-radius: 30px;
+    background-color: var(--button-destaque);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 70px;
+     a {
+      color: inherit;
+      text-decoration: none;
+     }
+
+    &:hover {
+      background-color: var(--accent-hover);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--button);
+      outline-offset: 2px;
+    }
+  }
+}
   
+footer {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+
+    &:hover {
+      color: black;
+    }
+  } 
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
